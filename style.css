@@ -1,0 +1,110 @@
+/* ===================================================
+   RESET
+=================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+/* ===================================================
+   NAVIGATION MENU
+   - position: fixed  -> stays in place, visible on
+     every page / while scrolling
+   - default style (top of page) vs .scrolled style
+     (added by JS) are visually different
+=================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background-color: transparent;
+  box-shadow: none;
+  z-index: 1000;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, height 0.4s ease;
+}
+
+/* Style applied by JavaScript once the page is scrolled */
+.navbar.scrolled {
+  background-color: #1a1a2e;
+  height: 56px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+
+.navbar.scrolled .nav-logo {
+  color: #ffffff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 10px 18px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a2e;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar.scrolled .nav-links a {
+  color: #ffffff;
+}
+
+/* Hover style -> changes background + font color of the
+   item being hovered, on top of whichever scroll state
+   the nav is currently in */
+.nav-links a:hover {
+  background-color: #ff6b35;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ===================================================
+   PAGE CONTENT (just to create scrollable height so
+   the scroll effect can be demonstrated/tested)
+=================================================== */
+.page-content {
+  padding-top: 70px;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 1.5rem;
+  color: #555;
+  border-bottom: 1px solid #ddd;
+}
+
+.section:nth-child(odd) {
+  background-color: #ffffff;
+}
